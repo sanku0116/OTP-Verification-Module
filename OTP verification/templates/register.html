@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}Create account{% endblock %}
+{% block content %}
+<h1>Create account</h1><p class="muted">Register with your phone number and verify it by SMS.</p>
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Phone number (international format)</label>
+  <input name="phone" placeholder="+919876543210" required autocomplete="tel">
+  <label>Password (minimum 12 characters)</label>
+  <input type="password" name="password" minlength="12" required autocomplete="new-password">
+  <button>Create account & send OTP</button>
+</form>
+<p class="muted">Already registered? <a href="{{ url_for('login') }}">Log in</a></p>
+{% endblock %}

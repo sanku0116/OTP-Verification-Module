@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Login{% endblock %}
+{% block content %}
+<h1>Welcome back</h1><p class="muted">Enter your credentials. We will send an SMS OTP.</p>
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Phone number</label><input name="phone" placeholder="+919876543210" required autocomplete="tel">
+  <label>Password</label><input type="password" name="password" required autocomplete="current-password">
+  <button>Continue to OTP</button>
+</form>
+<p class="muted">New here? <a href="{{ url_for('register') }}">Create an account</a></p>
+{% endblock %}
